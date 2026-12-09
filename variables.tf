@@ -6,12 +6,17 @@ Required:
     - name
 Optional:
     - version
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
     key_vault_id = string
     name         = string
     version      = optional(string)
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
